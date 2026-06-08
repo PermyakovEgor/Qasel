@@ -8,6 +8,8 @@ import org.junit.jupiter.api.Test;
 
 import static com.codeborne.selenide.Selectors.*;
 import static com.codeborne.selenide.Selenide.*;
+import static org.junit.jupiter.api.Assertions.assertFalse;
+import static org.junit.jupiter.api.Assertions.assertTrue;
 
 
 public class ProjectTest extends BaseTest{
@@ -20,7 +22,7 @@ public class ProjectTest extends BaseTest{
         loginPage.openPage()
                 .login(email, password)
                 .createNewProject("EgorTest", "123");
-        $(byText("EgorTest")).shouldBe(Condition.visible);
+        assertTrue($(byText("EgorTest")).isDisplayed());
     }
 
     @DisplayName("Удаление ранее созданного проекта")
@@ -31,6 +33,6 @@ public class ProjectTest extends BaseTest{
         loginPage.openPage()
                 .login(email, password)
                 .deleteProject("EgorTest");
-        $(byText("EgorTest")).shouldNotBe(Condition.visible);
+        assertFalse($(byText("EgorTest")).isDisplayed());
     }
 }

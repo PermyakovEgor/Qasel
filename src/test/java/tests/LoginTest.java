@@ -7,6 +7,7 @@ import org.junit.jupiter.api.Test;
 
 import static com.codeborne.selenide.Selectors.byText;
 import static com.codeborne.selenide.Selenide.$;
+import static org.junit.jupiter.api.Assertions.assertTrue;
 
 public class LoginTest extends BaseTest {
 
@@ -16,6 +17,6 @@ public class LoginTest extends BaseTest {
     public void checkCreateProject() {
         loginPage.openPage()
                 .login(email, password);
-        $(byText("Projects")).shouldBe(Condition.visible);
+        assertTrue($(byText("Projects")).isDisplayed(), "Элемент с текстом 'Projects' не виден на странице");
     }
 }

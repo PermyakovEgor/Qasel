@@ -22,8 +22,6 @@ public class MainPage extends BasePage {
         return this;
     }
 
-
-
     public MainPage deleteProject(String projectName) {
         open("/projects");
         $(byText(projectName))
